@@ -1,0 +1,32 @@
+name: CI da Extensão Chrome
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout do Código
+      uses: actions/checkout@v4
+
+    - name: Configurar Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Instalar Dependências e Executar Testes
+      run: npm ci
+
+    - name: Instalar Navegadores Playwright
+      run: npx playwright install --with-deps
+
+    - name: Executar Testes
+      run: npm run test
+
